@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mimi.exe</title>
+
+    <link rel="stylesheet"
+          href="https://pyscript.net/releases/2026.6.2/core.css">
+
+    <script type="module"
+            src="https://pyscript.net/releases/2026.6.2/core.js">
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #030303;
+        }
+
+        body {
+            color: #d8ffe9;
+            padding: 12px;
+            font-family: monospace;
+        }
+
+        py-terminal {
+            display: block;
+            width: 100%;
+            max-width: 1050px;
+            min-height: 95vh;
+            margin: 0 auto;
+            background: #030303;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <script type="py"
+            src="./mimi_birthday.py"
+            terminal
+            worker>
+    </script>
+</body>
+</html>
