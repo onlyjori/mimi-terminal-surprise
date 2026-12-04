@@ -1,304 +1,292 @@
 
-import sys
 import time
 import random
-from pyscript import ffi
 
-# Terminal appearance
-__terminal__.options = ffi.to_js({
-    "fontFamily": "monospace",
-    "fontSize": 15,
-    "cursorBlink": True,
-    "cursorStyle": "block",
-    "scrollback": 3000,
-    "theme": {
-        "background": "#030303",
-        "foreground": "#e6e6e6",
-        "cursor": "#55ffbb",
-        "green": "#65ffad",
-        "cyan": "#63eaff",
-        "magenta": "#ff78d2",
-        "yellow": "#ffe58a",
-        "blue": "#9a8bff",
-        "red": "#ff6688"
-    }
-})
-
-# Colors
 RESET = "\033[0m"
-BOLD = "\033[1m"
-DIM = "\033[2m"
 GREEN = "\033[92m"
 CYAN = "\033[96m"
 PINK = "\033[95m"
 PURPLE = "\033[35m"
 YELLOW = "\033[93m"
 WHITE = "\033[97m"
+DIM = "\033[2m"
+BOLD = "\033[1m"
 
-def wait(seconds=0.5):
+
+def wait(seconds=0.4):
     time.sleep(seconds)
 
-def write(text="", color=WHITE, delay=0.012):
-    for char in text:
-        print(color + char + RESET, end="", flush=True)
-        time.sleep(delay)
-    print()
-
-def line(text="", color=WHITE):
-    print(color + text + RESET)
 
 def clear():
     print("\033[2J\033[H", end="", flush=True)
 
-def ask(text, color=CYAN):
-    return input(color + text + RESET)
+
+def say(text="", color=WHITE, speed=0.012):
+    for char in text:
+        print(color + char + RESET, end="", flush=True)
+        time.sleep(speed)
+    print()
+
+
+def art(text, color=CYAN, speed=0.025):
+    for row in text.split("\n"):
+        say(row, color, speed)
+
 
 def pause(message="Press ENTER to continue..."):
-    input(DIM + "\n" + message + RESET)
+    input(DIM + message + RESET)
 
-def loading(label):
-    print(GREEN + label + RESET, end="", flush=True)
+
+def loading(text):
+    print(GREEN + text, end="", flush=True)
     for _ in range(3):
-        time.sleep(0.4)
+        wait(0.35)
         print(".", end="", flush=True)
-    print(" " + GREEN + "[OK]" + RESET)
+    print(" [OK]" + RESET)
 
-def center_art(art, color=CYAN, delay=0.015):
-    for row in art.splitlines():
-        write(row, color, delay)
 
-# --------------------------------------------------
-# OPENING
-# --------------------------------------------------
+# --------------------------------
+# 01 - SYSTEM START
+# --------------------------------
 
 def opening():
     clear()
 
-    line("┌──────────────────────────────────────────────┐", DIM)
-    line("│  SYSTEM BOOT                                  │", GREEN)
-    line("│  unknown destination detected                 │", DIM)
-    line("└──────────────────────────────────────────────┘", DIM)
+    say("SYSTEM BOOT // 01", GREEN)
+    say("------------------------------------------", DIM)
 
-    wait(0.6)
-    loading("Initializing surprise.exe")
-    loading("Loading little memories")
-    loading("Scanning the universe")
+    loading("Initializing mimi.exe")
+    loading("Loading memories")
+    loading("Connecting to the universe")
     loading("Searching for someone special")
 
     wait(0.7)
     clear()
 
-    center_art(r"""
-        *             .          *
-                  .        ✦
-             .                     .
-                  __________
-             .   /          \    *
-                |  TARGET    |
-                |  FOUND     |
-                 \__________/
+    art(r"""
+          .        *             .
+                   ✦
+              .         .
+             _____________
+            |             |
+            | TARGET FOUND|
+            |_____________|
 
-              >>> M I M I <<<
-    """, PINK, 0.025)
+                 M I M I
 
-    wait(0.8)
-    write("\nA little universe is waiting for you.", CYAN)
-    write("Made with a little code and a lot of love.", GREEN)
-    pause("\nPress ENTER to enter the universe...")
+          *          .          ✧
+    """, PINK)
 
-# --------------------------------------------------
-# STAR FIELD
-# --------------------------------------------------
+    say("\nA little universe is waiting for you.", CYAN)
+    say("This program was made just for you.", WHITE)
 
-def star_field():
+    pause("\nPress ENTER to begin...")
+
+
+# --------------------------------
+# 02 - THE UNIVERSE
+# --------------------------------
+
+def universe():
     clear()
-    stars = [
-        "       .             *          .",
-        "  *          .              ✦",
-        "          .          *",
-        "     ✧           .          .",
-        " .             *          ✦",
-        "        *             .",
-        "   .         ✧                *"
-    ]
 
-    for _ in range(3):
-        for s in stars:
-            print(random.choice([CYAN, PURPLE, PINK]) + s + RESET)
-            wait(0.12)
+    say("LOADING: /universe/stars", GREEN)
+    wait(0.5)
 
-    write("\nSomewhere in this universe...", WHITE)
-    write("something beautiful is about to happen.", PINK)
+    for frame in range(3):
+        clear()
+
+        stars = [
+            "      *              .          ✦",
+            "  .         ✧              *",
+            "            .          *",
+            "      ✦             .",
+            "  *             .           ✧",
+            "          *              .",
+            "     .          ✦"
+        ]
+
+        for item in stars:
+            color = random.choice([CYAN, PURPLE, PINK])
+            print(color + item + RESET)
+            wait(0.13)
+
+    say("\nSomewhere among all these stars...", WHITE)
+    say("There is one person worth celebrating.", PINK)
+
     pause()
 
-# --------------------------------------------------
-# ARROW AND HEART
-# --------------------------------------------------
+
+# --------------------------------
+# 03 - ARROW AND HEART
+# --------------------------------
 
 def arrow_scene():
     clear()
 
-    write(">>> EVENT: shooting_star.exe", GREEN)
+    say("EVENT DETECTED: shooting_star.exe", GREEN)
     wait(0.5)
 
-    arrow = [
-        "                         *",
-        "                        /",
-        "                       /",
-        "          ------------>",
-        "                       \\",
-        "                        \\",
-        "                         *"
-    ]
+    art(r"""
+                                      *
+                                     /
+                                    /
+            ---------------------->
+                                    \
+                                     \
+                                      *
+    """, CYAN, 0.045)
 
-    center_art("\n".join(arrow), CYAN, 0.06)
+    wait(0.8)
+    clear()
+
+    say("IMPACT DETECTED...", YELLOW)
     wait(0.7)
 
-    clear()
-    write(">>> IMPACT DETECTED", YELLOW)
-    wait(0.5)
+    art(r"""
+              .::::.       .::::.
+            .::::::::.   .::::::::.
+           :::::::::::::::::::::::::
+           ':::::::::::::::::::::::'
+             ':::::::::::::::::::'
+               ':::::::::::::::'
+                 ':::::::::::'
+                   ':::::::'
+                     ':::'
+                       '
+    """, PINK, 0.035)
 
-    heart = r"""
-             .:::.       .:::.
-           .::::::.     .::::::.
-          :::::::::.   .:::::::::
-          ':::::::::..:::::::::'
-            '::::::::::::::::'
-              '::::::::::::'
-                '::::::::'
-                  '::::'
-                    ''
-    """
-
-    center_art(heart, PINK, 0.035)
-    write("A little heart, just for you.", PINK)
+    say("\nA little heart, sent across the universe.", PINK)
     pause()
 
-# --------------------------------------------------
-# CAKE
-# --------------------------------------------------
+
+# --------------------------------
+# 04 - THREE LAYER CAKE
+# --------------------------------
 
 def cake_scene():
-    clear()
-
-    write(">>> LOADING BIRTHDAY_CAKE.EXE", GREEN)
-    wait(0.8)
-
     layers = [
-        r"""
-                    | | | | |
-                 .-------------.
-                 |   *  *  *   |
-                 |_____________|
-        """,
-        r"""
-                    | | | | |
-                 .-------------.
-                 |   *  *  *   |
-                 |_____________|
-               .-------------------.
-               |    .  .  .  .     |
-               |___________________|
-        """,
-        r"""
-                    | | | | |
-                 .-------------.
-                 |   *  *  *   |
-                 |_____________|
-               .-------------------.
-               |    .  .  .  .     |
-               |___________________|
-             .-------------------------.
-             |   .   .   .   .   .     |
-             |_________________________|
-        """
+r"""
+                     |  |  |  |  |
+                  .----------------.
+                  |  *  *  *  *   |
+                  |________________|
+""",
+r"""
+                     |  |  |  |  |
+                  .----------------.
+                  |  *  *  *  *   |
+                  |________________|
+                .--------------------.
+                |    .  .  .  .      |
+                |____________________|
+""",
+r"""
+                     |  |  |  |  |
+                  .----------------.
+                  |  *  *  *  *   |
+                  |________________|
+                .--------------------.
+                |    .  .  .  .      |
+                |____________________|
+              .--------------------------.
+              |  .   .   .   .   .       |
+              |__________________________|
+"""
     ]
 
-    for i, layer in enumerate(layers):
+    for number, layer in enumerate(layers, start=1):
         clear()
-        write(">>> BUILDING CAKE: " + str(i + 1) + "/3", YELLOW)
-        center_art(layer, PINK, 0.025)
+        say("BUILDING BIRTHDAY CAKE", GREEN)
+        say("Layer " + str(number) + " / 3", YELLOW)
+        art(layer, PINK, 0.035)
         wait(0.8)
 
     clear()
-    write(">>> CAKE READY", GREEN)
-    center_art(layers[-1], PINK, 0.015)
-    write("\nFive little candles are waiting...", YELLOW)
 
-    candles = r"""
-                       ( ) ( ) ( ) ( ) ( )
-                    .-----------------------.
-                    |       HAPPY DAY       |
-                    |_______________________|
-                  .---------------------------.
-                  |        SWEET MIMI         |
-                  |___________________________|
-                .---------------------------------.
-                |          MADE FOR YOU           |
-                |_________________________________|
-    """
+    say("CAKE ASSEMBLY COMPLETE [OK]", GREEN)
 
-    center_art(candles, PINK, 0.02)
+    art(r"""
+                     |  |  |  |  |
+                  .----------------.
+                  |  *  *  *  *   |
+                  |________________|
+                .--------------------.
+                |    .  .  .  .      |
+                |____________________|
+              .--------------------------.
+              |  .   .   .   .   .       |
+              |__________________________|
+    """, PINK)
 
-    pause("\nTouch the keyboard: press ENTER to blow out the candles...")
+    say("\nFive candles. One birthday girl.", YELLOW)
 
-    clear()
-    write(">>> BLOWING OUT CANDLES", CYAN)
-    for i in range(5):
-        print(" " * (15 + i * 2) + "   ~  ~")
-        wait(0.25)
+    pause("\nPress ENTER to blow out the candles...")
 
     clear()
-    center_art(r"""
-                    .-=========-.
-                    |           |
-                    |  NO FLAME  |
-                    |           |
-                    '-----------'
-    """, DIM, 0.04)
+    say("CANDLE POWER: OFF", GREEN)
+
+    art(r"""
+                       ~   ~
+                        ~ ~
+                     .--------.
+                     |        |
+                     |  MIMI  |
+                     |________|
+    """, CYAN)
 
     wait(0.7)
-    write("\nHAPPY BIRTHDAY MIMI!", PINK, 0.08)
-    write("May your days keep glowing.", CYAN)
+    clear()
+
+    art(r"""
+              _   _   _   _   _
+             | | | | | | | | | |
+             |_|_|_|_|_|_|_|_|_|
+
+               HAPPY BIRTHDAY
+                     MIMI
+    """, PINK, 0.07)
+
+    say("\nMay your days always be full of light.", CYAN)
     pause()
 
-# --------------------------------------------------
-# CONNECT THE STARS
-# --------------------------------------------------
+
+# --------------------------------
+# 05 - CONNECT THE STARS
+# --------------------------------
 
 def star_game():
     clear()
 
-    write(">>> MINI GAME: CONNECT_THE_STARS", GREEN)
-    write("A heart is hidden in the sky.", CYAN)
-    write("Connect the stars in the correct order.", WHITE)
+    say("MINI GAME: CONNECT_THE_STARS", GREEN)
+    say("A secret shape is hidden in the sky.", CYAN)
+    say("\nConnect the stars in order:", WHITE)
 
-    game = r"""
+    art(r"""
                 (1) *             * (2)
 
-                      *       *
 
-                 (3) *       * (4)
+                    (3) *   * (4)
 
-                        *
 
-                      (5) *
-    """
+                        (5) *
+    """, YELLOW)
 
-    center_art(game, YELLOW, 0.025)
+    say("\nType: 1 2 3 4 5", PINK)
 
-    write("\nType the star numbers in order: 1 2 3 4 5", PINK)
+    while True:
+        answer = input(CYAN + "star_sequence > " + RESET)
+        answer = answer.replace(" ", "").replace(",", "")
 
-    answer = ask("star_sequence > ").strip().replace(",", " ")
+        if answer == "12345":
+            say("\n[ACCESS GRANTED] Correct sequence!", GREEN)
+            break
 
-    if answer.replace(" ", "") == "12345":
-        write("\n[ACCESS GRANTED] Correct sequence!", GREEN)
-    else:
-        write("\n[HINT] The stars were waiting for 1 2 3 4 5.", YELLOW)
-        ask("Try again > ")
+        say("Not quite! Try connecting them in order.", YELLOW)
 
     clear()
-    center_art(r"""
+
+    art(r"""
                 *               *
              *     *         *     *
            *         *     *         *
@@ -306,23 +294,25 @@ def star_game():
                 *       *       *
                    *       *
                       *
-    """, PINK, 0.06)
+    """, PINK, 0.055)
 
-    write("\nYou connected the stars.", CYAN)
-    write("And made something that looks like love.", PINK)
+    say("\nYOU MADE A HEART!", PINK)
+    say("The universe looks a little brighter now.", CYAN)
+
     pause()
 
-# --------------------------------------------------
-# OWL AND ENVELOPE
-# --------------------------------------------------
+
+# --------------------------------
+# 06 - THE OWL DELIVERY
+# --------------------------------
 
 def owl_scene():
     clear()
 
-    write(">>> INCOMING DELIVERY", GREEN)
+    say("INCOMING DELIVERY...", GREEN)
     wait(0.8)
 
-    owl = r"""
+    art(r"""
                        ___
                      <(o )___
                       ( ._> /
@@ -331,91 +321,92 @@ def owl_scene():
                      /_|___|_\
                         / \
                        /___\
-    """
+    """, YELLOW, 0.04)
 
-    center_art(owl, YELLOW, 0.04)
-    write("\nAn unexpected visitor has arrived.", CYAN)
-    write("It brought something for you.", PINK)
+    say("\nA little visitor has arrived.", CYAN)
+    say("It is carrying something for you.", PINK)
 
     pause("\nPress ENTER to receive the envelope...")
 
     clear()
-    center_art(r"""
-               ______________________
-              /                      \
-             /    A LITTLE LETTER     \
-            /________________________\
-            |                        |
-            |       FOR MIMI          |
-            |                        |
-            |           ♡            |
-            |________________________|
+
+    art(r"""
+             ________________________
+            /                        \
+           /      PRIVATE MESSAGE     \
+          /____________________________\
+          |                            |
+          |         FOR MIMI           |
+          |                            |
+          |              ♡             |
+          |____________________________|
     """, PINK, 0.04)
 
-    pause("\nPress ENTER to open your letter...")
+    pause("\nPress ENTER to open the letter...")
 
-# --------------------------------------------------
-# FINAL MESSAGE
-# --------------------------------------------------
+
+# --------------------------------
+# 07 - PERSONAL MESSAGE
+# --------------------------------
 
 def final_message():
     clear()
 
-    write(">>> DECRYPTING PERSONAL MESSAGE...", GREEN)
-    wait(0.8)
+    loading("Decrypting personal message")
+    wait(0.5)
 
     clear()
 
-    center_art(r"""
-             *                 *
+    art(r"""
                  .         .
-             .      _____      .
-                   /     \
-                  |  ♡ ♡  |
-                   \_____/
-             .                 .
-    """, PINK, 0.04)
+             *       _____       *
+                    /     \
+                   |  ♡ ♡  |
+                    \_____/
+             .                   .
+    """, PINK)
 
-    write("\nDear Mimi,", CYAN, 0.08)
+    say("\nDear Mimi,", CYAN, 0.06)
     wait(0.5)
 
-    write("I hope life gives you a thousand reasons to smile.", WHITE, 0.045)
-    write("You deserve beautiful things, today and always.", PINK, 0.045)
-
-    write("\nHappy Birthday ♡", YELLOW, 0.09)
+    # Replace these lines with the personal letter later.
+    say("I hope life gives you a thousand reasons to smile.", WHITE)
+    say("You deserve beautiful things, today and always.", PINK)
 
     wait(0.5)
-    line("\n----------------------------------------", DIM)
-    write("END OF PROGRAM", GREEN)
-    line("made with love // mimi.exe", DIM)
-    line("----------------------------------------", DIM)
+    say("\nHAPPY BIRTHDAY, MIMI ♡", YELLOW, 0.07)
+
+    say("\n------------------------------------------", DIM)
+    say("END OF PROGRAM", GREEN)
+    say("made with love // mimi.exe", DIM)
+    say("------------------------------------------", DIM)
 
     pause("\nPress ENTER to close the universe...")
 
     clear()
-    center_art(r"""
-             .       *        .
-                   ✦
-              THANK YOU
-                MIMI
-             *       .       *
+
+    art(r"""
+             .        *         .
+                    ✦
+                 THANK YOU
+                   MIMI
+             *        .        *
     """, PINK, 0.06)
 
 
-# --------------------------------------------------
-# RUN
-# --------------------------------------------------
+# --------------------------------
+# RUN PROGRAM
+# --------------------------------
 
 def main():
     opening()
-    star_field()
+    universe()
     arrow_scene()
     cake_scene()
     star_game()
     owl_scene()
     final_message()
 
-try:
+
+if __name__ == "__main__":
     main()
-except Exception as error:
-    print("\n[PROGRAM ERROR]", str(error), flush=True)
