@@ -3,52 +3,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>mimi.exe</title>
 
-    <link rel="stylesheet"
-          href="https://pyscript.net/releases/2026.6.2/core.css">
-
-    <script type="module"
-            src="https://pyscript.net/releases/2026.6.2/core.js">
-    </script>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.6.2/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.6.2/core.js"></script>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         html, body {
             margin: 0;
-            padding: 0;
+            width: 100%;
             min-height: 100%;
-            background: #030303;
+            background: #02030b;
+            overflow-x: hidden;
         }
 
         body {
-            padding: 10px;
-            color: #e8e8e8;
+            min-height: 100vh;
+            color: white;
             font-family: Consolas, "Courier New", monospace;
+            background:
+                radial-gradient(2px 2px at 10% 20%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 20% 80%, #9cecff 98%, transparent),
+                radial-gradient(1px 1px at 30% 40%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 40% 10%, #ff8be5 98%, transparent),
+                radial-gradient(2px 2px at 50% 65%, #fff 98%, transparent),
+                radial-gradient(1px 1px at 60% 30%, #9cecff 98%, transparent),
+                radial-gradient(2px 2px at 70% 90%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 80% 25%, #ff8be5 98%, transparent),
+                radial-gradient(1px 1px at 90% 60%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 95% 10%, #9cecff 98%, transparent),
+                #02030b;
+            background-size: 100% 100%;
+            animation: starGlow 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes starGlow {
+            from { filter: brightness(.8); }
+            to   { filter: brightness(1.5); }
         }
 
         py-terminal {
             display: block;
             width: 100%;
-            min-height: 95vh;
-            background: #030303;
-            border: 0;
-            border-radius: 0;
-            box-shadow: none;
+            min-height: 100vh;
+            padding: 12px;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            font-family: Consolas, "Courier New", monospace !important;
+        }
+
+        @media (max-width: 600px) {
+            py-terminal { padding: 4px; }
         }
     </style>
 </head>
 
 <body>
-    <script
-        type="py"
-        src="./mimi_birthday.py"
-        terminal
-        worker>
-    </script>
+    <script type="py" src="./mimi_birthday.py" terminal worker></script>
 </body>
 </html>
